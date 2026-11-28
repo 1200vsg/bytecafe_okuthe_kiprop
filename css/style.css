@@ -202,8 +202,12 @@ main > section {
 
 
 /* ---------- PART 8: Cards (grid) ---------- */
-
-
+/*  Creates responsive card columns that automatically reflow. */
+.card-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+}
 /* ---------- PART 5 & 9: Card box model + badge ---------- */
 
 
@@ -292,6 +296,61 @@ caption {
 
 
 /* ---------- PART 8: Booking form (grid) ---------- */
+/*Creates a centred, white booking form with two unequal columns. */
+.booking-form {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 1rem;
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: white;
+    box-shadow: 0 3px 10px rgb(0 0 0 / 12%);
+    border-radius: var(--radius);
+}
+
+/* Places labels in the first column and aligns them neatly. */
+.booking-form label {
+    grid-column: 1 / 2;
+    text-align: right;
+    align-self: center;
+    font-weight: bold;
+}
+
+/*  Places form controls in the second column. */
+.booking-form input,
+.booking-form textarea,
+.booking-form button {
+    grid-column: 2 / 3;
+    width: 100%;
+}
+
+/*  Gives inputs and textareas consistent spacing and typography. */
+.booking-form input,
+.booking-form textarea {
+    padding: 0.75rem;
+    border: 1px solid #b8a795;
+    border-radius: var(--radius);
+    font: inherit;
+}
+
+/* Highlights focused form fields with a visible gold outline. */
+.booking-form input:focus,
+.booking-form textarea:focus {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+}
+
+/*  Gives email inputs a slightly different background. */
+.booking-form input[type="email"] {
+    background-color: var(--cream);
+}
+
+/*  Makes the booking button occupy the form's second column. */
+.booking-form button {
+    grid-column: 2 / 3;
+    cursor: pointer;
+}
 
 
 /* ---------- Footer ---------- */
