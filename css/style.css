@@ -130,8 +130,86 @@ main > section {
 
 /* ---------- PART 6: Menu table ---------- */
 
+/* WHY: Makes the menu table fill its container and removes double borders. */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* WHY: Gives table cells comfortable spacing and left alignment. */
+th,
+td {
+    padding: 12px;
+    text-align: left;
+    border: 1px solid #d8c8b8;
+}
+
+/* WHY: Creates a dark brown header with contrasting white text. */
+thead th {
+    background-color: var(--brown-dark);
+    color: white;
+}
+
+/* WHY: Highlights alternate body rows for easier reading. */
+tbody tr:nth-child(even) {
+    background-color: #f1e6d9;
+}
+
+/* WHY: Provides feedback when the user moves the mouse over a row. */
+tbody tr:hover {
+    background-color: #ead2b5;
+}
+
+/* WHY: Emphasises menu item names in the first column. */
+tbody td:first-child {
+    font-weight: bold;
+}
+
+/* WHY: Aligns prices to the right for easier comparison. */
+tbody td:last-child {
+    text-align: right;
+}
+
+/* WHY: Places the table caption below the table and uses italic text. */
+caption {
+    caption-side: bottom;
+    font-style: italic;
+    padding: 10px;
+}
+
 
 /* ---------- PART 6: Lists ---------- */
+
+/* WHY: Removes bullets and default spacing so navigation can become a flex row. */
+.nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* WHY: Displays event items using uppercase Roman numerals. */
+.event-list {
+    list-style-type: upper-roman;
+}
+
+/* WHY: Makes event markers brown and bold without changing the list text. */
+.event-list li::marker {
+    color: var(--brown);
+    font-weight: bold;
+}
+
+/* WHY: Uses square bullets positioned inside the feature list. */
+.feature-list {
+    list-style-type: square;
+    list-style-position: inside;
+}
+
+/* WHY: Adds dashed separators between feature items, not before the first. */
+.feature-list li + li {
+    border-top: 1px dashed var(--brown);
+    padding-top: 0.5rem;
+    margin-top: 0.5rem;
+}
 
 
 /* ---------- PART 8: Booking form (grid) ---------- */
