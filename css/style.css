@@ -384,3 +384,52 @@ caption {
 
 /* ---------- PART 10: Responsive design ---------- */
 /* @media (max-width: 640px) { ... } */
+
+/* ---------- PART 10: Responsive design ---------- */
+
+/* WHY: Adjusts the café layout for screens 640px wide or smaller. */
+@media (max-width: 640px) {
+
+    /* WHY: Prevents the header from taking up too much space on phones. */
+    header {
+        position: static;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    /* WHY: Centres navigation links and allows them to wrap on small screens. */
+    nav ul {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+    }
+
+    /* WHY: Reduces unnecessary spacing in the hero section. */
+    .hero {
+        padding: 2rem 1rem;
+    }
+
+    /* WHY: Changes the booking form into a single-column layout. */
+    .booking-form {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+    }
+
+    /* WHY: Places labels and controls in the same column. */
+    .booking-form label,
+    .booking-form input,
+    .booking-form textarea,
+    .booking-form button {
+        grid-column: 1 / -1;
+        text-align: left;
+    }
+
+    /* WHY: Hides the Description column to make the menu table fit. */
+    table th:nth-child(2),
+    table td:nth-child(2) {
+        display: none;
+    }
+}
